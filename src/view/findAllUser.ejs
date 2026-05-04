@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap');
+
+        :root {
+            --bg: #f6f4f1;
+            --card: #ffffff;
+            --text: #1e1e1e;
+            --muted: #6b6b6b;
+            --accent: #1f6feb;
+            --accent-dark: #1959bf;
+            --border: #e2e0dc;
+            --shadow: 0 10px 24px rgba(20, 20, 20, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+            background: radial-gradient(1200px 500px at 10% -10%, #fff, transparent), var(--bg);
+            color: var(--text);
+            padding: 28px;
+        }
+        .container { max-width: 1080px; margin: 0 auto; }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            gap: 16px;
+        }
+        h1 { font-size: 26px; letter-spacing: 0.2px; }
+        .actions { display: flex; gap: 12px; }
+        a.button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            background: var(--accent);
+            color: #fff;
+        }
+        a.button:hover { background: var(--accent-dark); }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            animation: fadeIn 240ms ease-out;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { font-size: 13px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
+        tr:hover { background: #faf9f7; }
+        .name { font-weight: 600; }
+        .muted { color: var(--muted); }
+        .row-actions { display: flex; gap: 8px; }
+        .row-actions a {
+            padding: 6px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            color: #1e1e1e;
+            background: #efeeec;
+        }
+        .row-actions a:hover { background: #e4e2df; }
+        .row-actions a.danger { background: #f4dcdc; color: #8b2e2e; }
+        .row-actions a.danger:hover { background: #efcaca; }
+        .empty { text-align: center; color: var(--muted); padding: 20px; }
+
+        @media (max-width: 820px) {
+            header { flex-direction: column; align-items: flex-start; }
+            th:nth-child(4), td:nth-child(4),
+            th:nth-child(5), td:nth-child(5) {
+                display: none;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Danh sách người dùng</h1>
+            <div class="actions">
+                <a class="button" href="/crud">Tạo mới</a>
+            </div>
+        </header>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Địa chỉ</th>
+                        <th>Giới tính</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (dataTable && dataTable.length > 0) { %>
+                        <% dataTable.forEach((item, index) => { %>
+                            <tr>
+                                <td class="muted"><%= index + 1 %></td>
+                                <td class="name"><%= item.firstName %> <%= item.lastName %></td>
+                                <td><%= item.email %></td>
+                                <td class="muted"><%= item.phoneNumber || 'N/A' %></td>
+                                <td class="muted"><%= item.address || 'N/A' %></td>
+                                <td><%= item.gender ? 'Nam' : 'Nữ' %></td>
+                                <td>
+                                    <div class="row-actions">
+                                        <a href="/edit-crud?id=<%= item._id %>">Sửa</a>
+                                        <a class="danger" href="/delete-crud?id=<%= item._id %>" onclick="return confirm('Bạn chắc chắn muốn xóa?')">Xóa</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }); %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="7" class="empty">Không có dữ liệu</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
